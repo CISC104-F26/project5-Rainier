@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://wrj687r04cc0"]
+
+[node name="Control" type="Control" unique_id=387415931]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Keys 0/5
+"
+
+[node name="Label" type="Label" parent="." unique_id=1062088038]
+layout_mode = 0
+offset_left = 475.0
+offset_top = 2.0
+offset_right = 753.0
+offset_bottom = 93.0
+theme_override_font_sizes/font_size = 43
+text = "Keys 0/5"

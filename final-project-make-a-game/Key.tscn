@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bik37n3ek7l2c"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3k1io"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3k1io"]
+top_radius = 0.19726563
+bottom_radius = 0.19726563
+height = 0.06542969
+
+[node name="Node3D" type="Node3D" unique_id=505831346]
+
+[node name="MainBody" type="StaticBody3D" parent="." unique_id=1361638076]
+transform = Transform3D(0.14133245, 0, 0, 0, 0.77802634, 0, 0, 0, 0.14822906, 0.0054631084, 0.872289, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MainBody" unique_id=1029396572]
+transform = Transform3D(0.5467072, 0, 0, 0, 0.56286377, 0, 0, 0, 1, 0.13462742, 0.0014339685, 0)
+mesh = SubResource("BoxMesh_3k1io")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MainBody" unique_id=192894670]
+
+[node name="BottomTooth" type="StaticBody3D" parent="." unique_id=293875118]
+transform = Transform3D(-0.0005789135, 0.24310882, 0, -0.1345431, -0.001046051, 0, 0, 0, 0.14822906, 0.057019837, 0.872289, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BottomTooth" unique_id=1487445931]
+transform = Transform3D(0.5636321, 5.5879354e-09, 0, 4.0745363e-09, 0.655632, 0, 0, 0, 1, 1.3465252, 0.10708061, 0)
+mesh = SubResource("BoxMesh_3k1io")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BottomTooth" unique_id=1159154552]
+
+[node name="UpperTooth" type="StaticBody3D" parent="." unique_id=54987739]
+transform = Transform3D(-0.00057965383, 0.17086111, 0, -0.13471517, -0.00073518284, 0, 0, 0, 0.14822906, 0.05419754, 1.0669613, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="UpperTooth" unique_id=1690209378]
+transform = Transform3D(0.56412166, 1.6298145e-09, 0, 3.4924597e-09, 0.54553986, 0, 0, 0, 1, 1.9787388, 0.03190264, 0)
+mesh = SubResource("BoxMesh_3k1io")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="UpperTooth" unique_id=1979398389]
+
+[node name="Head" type="StaticBody3D" parent="." unique_id=417058544]
+transform = Transform3D(0.82109225, 0, 0, 0, 0.77802634, 0, 0, 0, 1, 0.0054631084, 0.16518879, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head" unique_id=2101152227]
+transform = Transform3D(0.614759, 0, 0, 0, -0.0056187706, -0.62372726, 0, 0.99716073, -0.0035145576, 0.023173064, 1.2459598, 0)
+mesh = SubResource("CylinderMesh_3k1io")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head" unique_id=1709446891]
