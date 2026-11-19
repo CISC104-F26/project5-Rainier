@@ -40,7 +40,7 @@ mesh = SubResource("BoxMesh_3k1io")
 transform = Transform3D(0.82109225, 0, 0, 0, 0.77802634, 0, 0, 0, 1, 0.0054631084, 0.16518879, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Head" unique_id=2101152227]
-transform = Transform3D(0.614759, 0, 0, 0, -0.0056187706, -0.62372726, 0, 0.99716073, -0.0035145576, 0.023173064, 1.2459598, 0)
+transform = Transform3D(0.614759, 0, 0, 0, -0.0131316, -0.6200711, 0, 2.330459, -0.0034939556, 0.023173066, 1.2459598, 0)
 mesh = SubResource("CylinderMesh_3k1io")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Head" unique_id=1709446891]
