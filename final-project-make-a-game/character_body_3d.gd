@@ -31,7 +31,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
-func _on_area_3d_body_entered(body: Node3D) -> void:
+func _on_area_3d_body_entered(_body: Node3D) -> void:
 	pass # Replace with function body.
 	print ("Key 1 collected")
 	
@@ -39,6 +39,8 @@ func collect_key() -> void:
 	Keys += 1
 	key_label.text = "Keys " + str(Keys) + "/5"
 	print("Keys collected:", Keys)
+	if Keys == 5:
+		get_node("../FinalDoor").queue_free()
 	
 func die() ->void:
 	if is_dead:
