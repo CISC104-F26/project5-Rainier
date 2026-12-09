@@ -5,6 +5,7 @@ const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 var Keys = 0
 @onready var key_label: = $"../Control/Label"
+var is_dead = false
 
 
 func _physics_process(delta: float) -> void:
@@ -38,3 +39,9 @@ func collect_key() -> void:
 	Keys += 1
 	key_label.text = "Keys " + str(Keys) + "/5"
 	print("Keys collected:", Keys)
+	
+func die() ->void:
+	if is_dead:
+		return
+	is_dead = true
+	get_tree().change_scene_to_file.call_deferred("res://game_over.tscn")

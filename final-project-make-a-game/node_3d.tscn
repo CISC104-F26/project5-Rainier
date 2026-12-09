@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://c7knykwkit8jm" path="res://area_3d.gd" id="4_r3fl7"]
 [ext_resource type="Script" uid="uid://b0mw1q8bxdb6s" path="res://moving_slab.gd" id="5_jka67"]
 [ext_resource type="Script" uid="uid://dev1cdd166je0" path="res://moving_slab_2.gd" id="6_i5arm"]
+[ext_resource type="Script" uid="uid://dcbx3p6kfysct" path="res://lava.gd" id="7_wc5p8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -43,6 +44,13 @@ albedo_color = Color(0.54901963, 1, 1, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_1yqvk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_353kr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_46j1s"]
+albedo_color = Color(0.9, 0.60675, 0.13499998, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_353kr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4lx7l"]
 
 [node name="Node3D" type="Node3D" unique_id=1829240588]
 
@@ -250,6 +258,92 @@ mesh = SubResource("BoxMesh_1yqvk")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle2/WallLevel5" unique_id=1484825603]
 shape = SubResource("BoxShape3D_353kr")
+
+[node name="Obstacle3" type="Node3D" parent="." unique_id=1683782257]
+
+[node name="WallLevel6" type="StaticBody3D" parent="Obstacle3" unique_id=1209731451]
+transform = Transform3D(17.585573, 0, 0, 0, 10.429476, 0, 0, 0, 0.17496502, -14.566971, 2.5497065, -36.02131)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle3/WallLevel6" unique_id=614028032]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -0.008157194, 0, 0)
+material_override = SubResource("StandardMaterial3D_4lx7l")
+mesh = SubResource("BoxMesh_1yqvk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle3/WallLevel6" unique_id=126580355]
+shape = SubResource("BoxShape3D_353kr")
+
+[node name="WallLevel7" type="StaticBody3D" parent="Obstacle3" unique_id=1357461084]
+transform = Transform3D(-7.686898e-07, 0, 0.17496502, 0, 10.429476, 0, -17.585573, 0, -7.647964e-09, -23.537508, 2.5497065, -30.16617)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle3/WallLevel7" unique_id=691861864]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_4lx7l")
+mesh = SubResource("BoxMesh_1yqvk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle3/WallLevel7" unique_id=1823425768]
+shape = SubResource("BoxShape3D_353kr")
+
+[node name="WallLevel8" type="StaticBody3D" parent="Obstacle3" unique_id=102747987]
+transform = Transform3D(-7.686898e-07, 0, 0.17496502, 0, 10.429476, 0, -17.585573, 0, -7.647964e-09, -6.228544, 2.5497065, -30.16617)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle3/WallLevel8" unique_id=797790483]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_4lx7l")
+mesh = SubResource("BoxMesh_1yqvk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle3/WallLevel8" unique_id=679031656]
+shape = SubResource("BoxShape3D_353kr")
+
+[node name="StationarySlab3" type="StaticBody3D" parent="Obstacle3" unique_id=415961635]
+transform = Transform3D(-2.077232, 0, -0.017496536, 0, 0.20196122, 0, 0.034906887, 0, -1.0411803, -21.164427, 1.121696, -22.593634)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle3/StationarySlab3" unique_id=445977001]
+mesh = SubResource("BoxMesh_3k1io")
+surface_material_override/0 = SubResource("StandardMaterial3D_ndkmt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle3/StationarySlab3" unique_id=1556982079]
+shape = SubResource("BoxShape3D_1v27e")
+
+[node name="StationarySlab4" type="StaticBody3D" parent="Obstacle3" unique_id=909586842]
+transform = Transform3D(-2.077232, 0, -0.017496536, 0, 0.20196122, 0, 0.034906887, 0, -1.0411803, -9.844158, 1.121696, -32.04029)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle3/StationarySlab4" unique_id=1980116818]
+mesh = SubResource("BoxMesh_3k1io")
+surface_material_override/0 = SubResource("StandardMaterial3D_ndkmt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle3/StationarySlab4" unique_id=1547652734]
+shape = SubResource("BoxShape3D_1v27e")
+
+[node name="StationarySlab5" type="StaticBody3D" parent="Obstacle3" unique_id=1711282045]
+transform = Transform3D(-2.077232, 0, -0.017496536, 0, 0.20196122, 0, 0.034906887, 0, -1.0411803, -13.964185, 1.121696, -29.299267)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle3/StationarySlab5" unique_id=695081623]
+mesh = SubResource("BoxMesh_3k1io")
+surface_material_override/0 = SubResource("StandardMaterial3D_ndkmt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle3/StationarySlab5" unique_id=1967201578]
+shape = SubResource("BoxShape3D_1v27e")
+
+[node name="StationarySlab6" type="StaticBody3D" parent="Obstacle3" unique_id=635547143]
+transform = Transform3D(-2.077232, 0, -0.017496536, 0, 0.20196122, 0, 0.034906887, 0, -1.0411803, -17.80409, 1.121696, -25.696928)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle3/StationarySlab6" unique_id=1372275538]
+mesh = SubResource("BoxMesh_3k1io")
+surface_material_override/0 = SubResource("StandardMaterial3D_ndkmt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle3/StationarySlab6" unique_id=770676656]
+shape = SubResource("BoxShape3D_1v27e")
+
+[node name="Lava" type="Area3D" parent="Obstacle3" unique_id=1391376966]
+transform = Transform3D(17.085308, 0, 0, 0, 1, 0, 0, 0, 14.2617035, -14.98114, -0.2823472, -28.56255)
+script = ExtResource("7_wc5p8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle3/Lava" unique_id=818598311]
+material_override = SubResource("StandardMaterial3D_46j1s")
+mesh = SubResource("BoxMesh_353kr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle3/Lava" unique_id=696014880]
+shape = SubResource("BoxShape3D_4lx7l")
 
 [connection signal="body_entered" from="Obstacle1/Area3D" to="CharacterBody3D" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="Obstacle1/Area3D" to="Obstacle1/Area3D" method="_on_body_entered"]
