@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://b0mw1q8bxdb6s" path="res://moving_slab.gd" id="5_jka67"]
 [ext_resource type="Script" uid="uid://dev1cdd166je0" path="res://moving_slab_2.gd" id="6_i5arm"]
 [ext_resource type="Script" uid="uid://dcbx3p6kfysct" path="res://lava.gd" id="7_wc5p8"]
+[ext_resource type="Script" uid="uid://3c75p6nn7oac" path="res://rotating_bar_1.gd" id="8_jsk3o"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -51,6 +52,15 @@ albedo_color = Color(0.9, 0.60675, 0.13499998, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_353kr"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4lx7l"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1yqvk"]
+albedo_color = Color(0.61960787, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1v27e"]
+size = Vector3(6, 0.3, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ndkmt"]
+size = Vector3(6, 0.3, 0.4)
 
 [node name="Node3D" type="Node3D" unique_id=1829240588]
 
@@ -345,7 +355,113 @@ mesh = SubResource("BoxMesh_353kr")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle3/Lava" unique_id=696014880]
 shape = SubResource("BoxShape3D_4lx7l")
 
+[node name="Area3D3" type="Area3D" parent="Obstacle3" unique_id=1128598530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.811076, 1.4671612, -31.97969)
+script = ExtResource("4_r3fl7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle3/Area3D3" unique_id=466772851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045313835, 0.32165527, 0)
+shape = SubResource("CylinderShape3D_1v27e")
+
+[node name="Key" parent="Obstacle3/Area3D3" unique_id=2051959917 instance=ExtResource("3_a0tk4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08587265, -0.6169517, -0.0014909506)
+
+[node name="Obstacle4" type="Node3D" parent="." unique_id=1400361622]
+
+[node name="WallLevel9" type="StaticBody3D" parent="Obstacle4" unique_id=1016618317]
+transform = Transform3D(-7.686898e-07, 0, 0.17496502, 0, 10.429476, 0, -17.585573, 0, -7.647964e-09, 19.212095, 2.5497065, -30.16617)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle4/WallLevel9" unique_id=1641186231]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_4lx7l")
+mesh = SubResource("BoxMesh_1yqvk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle4/WallLevel9" unique_id=1782263472]
+shape = SubResource("BoxShape3D_353kr")
+
+[node name="WallLevel10" type="StaticBody3D" parent="Obstacle4" unique_id=839706527]
+transform = Transform3D(30.856594, 0, 0, 0, 10.429476, 0, 0, 0, 0.17496502, 6.356473, 2.5497065, -36.02131)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle4/WallLevel10" unique_id=1788626960]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -0.008157194, 0, 0)
+material_override = SubResource("StandardMaterial3D_4lx7l")
+mesh = SubResource("BoxMesh_1yqvk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle4/WallLevel10" unique_id=1602066930]
+shape = SubResource("BoxShape3D_353kr")
+
+[node name="WallLevel11" type="StaticBody3D" parent="Obstacle4" unique_id=1220757934]
+transform = Transform3D(23.273085, 0, 0, 0, 1.9348595, 0, 0, 0, 0.17496502, 7.6017323, 0.920856, -25.20247)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle4/WallLevel11" unique_id=934429658]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -0.008157194, 0, 0)
+material_override = SubResource("StandardMaterial3D_4lx7l")
+mesh = SubResource("BoxMesh_1yqvk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle4/WallLevel11" unique_id=449704265]
+shape = SubResource("BoxShape3D_353kr")
+
+[node name="RotatingBar1" type="Area3D" parent="Obstacle4" unique_id=1626088123]
+transform = Transform3D(-7.346856e-08, 0, 1, 0, 1, 0, -1.6807648, 0, -4.371139e-08, 1.996263, 0.35807323, -30.638811)
+script = ExtResource("8_jsk3o")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle4/RotatingBar1" unique_id=1010889734]
+material_override = SubResource("StandardMaterial3D_1yqvk")
+mesh = SubResource("BoxMesh_1v27e")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle4/RotatingBar1" unique_id=74416607]
+shape = SubResource("BoxShape3D_ndkmt")
+
+[node name="RotatingBar2" type="Area3D" parent="Obstacle4" unique_id=354175743]
+transform = Transform3D(-7.346856e-08, 0, 1, 0, 1, 0, -1.6807648, 0, -4.371139e-08, 7.558542, 0.35807323, -30.638811)
+script = ExtResource("8_jsk3o")
+rotation_speed = -2.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle4/RotatingBar2" unique_id=911922175]
+material_override = SubResource("StandardMaterial3D_1yqvk")
+mesh = SubResource("BoxMesh_1v27e")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle4/RotatingBar2" unique_id=455114427]
+shape = SubResource("BoxShape3D_ndkmt")
+
+[node name="RotatingBar3" type="Area3D" parent="Obstacle4" unique_id=285565793]
+transform = Transform3D(-7.346856e-08, 0, 1, 0, 1, 0, -1.6807648, 0, -4.371139e-08, 12.456768, 0.35807323, -30.638811)
+script = ExtResource("8_jsk3o")
+rotation_speed = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle4/RotatingBar3" unique_id=894893637]
+material_override = SubResource("StandardMaterial3D_1yqvk")
+mesh = SubResource("BoxMesh_1v27e")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle4/RotatingBar3" unique_id=513222896]
+shape = SubResource("BoxShape3D_ndkmt")
+
+[node name="Area3D4" type="Area3D" parent="Obstacle4" unique_id=1973818349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.699598, 1.0649974, -31.156052)
+script = ExtResource("4_r3fl7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle4/Area3D4" unique_id=426611074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045313835, 0.32165527, 0)
+shape = SubResource("CylinderShape3D_1v27e")
+
+[node name="Key" parent="Obstacle4/Area3D4" unique_id=546509558 instance=ExtResource("3_a0tk4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08587265, -0.6169517, -0.0014909506)
+
+[node name="StationarySlab3" type="StaticBody3D" parent="Obstacle4" unique_id=246664456]
+transform = Transform3D(-1.730105e-07, 0, 1.0497081, 0, 0.20196122, 0, -3.958019, 0, -4.58842e-08, 16.646738, 0.72892165, -31.017532)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle4/StationarySlab3" unique_id=653376186]
+mesh = SubResource("BoxMesh_3k1io")
+surface_material_override/0 = SubResource("StandardMaterial3D_ndkmt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle4/StationarySlab3" unique_id=1384147594]
+shape = SubResource("BoxShape3D_1v27e")
+
 [connection signal="body_entered" from="Obstacle1/Area3D" to="CharacterBody3D" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="Obstacle1/Area3D" to="Obstacle1/Area3D" method="_on_body_entered"]
 [connection signal="body_entered" from="Obstacle2/Area3D2" to="CharacterBody3D" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="Obstacle2/Area3D2" to="Obstacle2/Area3D2" method="_on_body_entered"]
+[connection signal="body_entered" from="Obstacle3/Area3D3" to="CharacterBody3D" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Obstacle3/Area3D3" to="Obstacle3/Area3D3" method="_on_body_entered"]
+[connection signal="body_entered" from="Obstacle4/Area3D4" to="CharacterBody3D" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Obstacle4/Area3D4" to="Obstacle4/Area3D4" method="_on_body_entered"]
