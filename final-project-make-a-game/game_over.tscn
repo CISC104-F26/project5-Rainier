@@ -1,22 +1,23 @@
-[gd_scene format=3 uid="uid://ch1e0hx83ryw3"]
+[gd_scene format=3 uid="uid://bpb14dypl1ys4"]
 
-[ext_resource type="Script" uid="uid://j5lgfxymr0l1" path="res://game_over.gd" id="1_y26ei"]
-[ext_resource type="Texture2D" uid="uid://bnkhxv2w8asc2" path="res://rick roll.jpg" id="2_yxx3c"]
+[ext_resource type="Script" uid="uid://j5lgfxymr0l1" path="res://game_over.gd" id="1_v31sk"]
+[ext_resource type="Texture2D" uid="uid://dq06oixd53528" path="res://Gameproject death scene.jpg" id="2_qr7ta"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_3k1io"]
-outline_size = 6
+font_color = Color(1, 0, 0, 1)
+outline_size = 3
 outline_color = Color(0.07, 0.07, 0.07, 1)
 shadow_size = 7
 shadow_color = Color(0.5882353, 0.5882353, 0.5882353, 0)
 
-[node name="Victory" type="Control" unique_id=598464137]
+[node name="GameOver" type="Control" unique_id=598464137]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_y26ei")
+script = ExtResource("1_v31sk")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1443934510]
 layout_mode = 1
@@ -26,7 +27,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("2_yxx3c")
+texture = ExtResource("2_qr7ta")
 expand_mode = 1
 stretch_mode = 6
 
@@ -49,7 +50,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1508950748]
 layout_mode = 2
 text = "
-   Gotcha
+You Died!
 "
 label_settings = SubResource("LabelSettings_3k1io")
 

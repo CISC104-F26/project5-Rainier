@@ -126,13 +126,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.598388, 1.3980885, 11.9922
 script = ExtResource("1_a202f")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=831393098]
+visible = false
 mesh = SubResource("CapsuleMesh_3k1io")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1101094339]
 shape = SubResource("CapsuleShape3D_1v27e")
 
 [node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=1181484629]
-transform = Transform3D(1, 0, 0, 0, 0.8579448, 0.513742, 0, -0.513742, 0.8579448, 0, 3.4002666, 5.6912603)
+transform = Transform3D(1, 0, 0, 0, 0.8579448, 0.513742, 0, -0.513742, 0.8579448, 0, 0.7, 0)
 
 [node name="Control" parent="." unique_id=387415931 instance=ExtResource("2_noarx")]
 
@@ -467,7 +468,7 @@ shape = SubResource("BoxShape3D_ndkmt")
 [node name="RotatingBar2" type="Area3D" parent="Obstacle4" unique_id=354175743]
 transform = Transform3D(-7.346856e-08, 0, 1, 0, 1, 0, -1.6807648, 0, -4.371139e-08, 7.558542, 0.35807323, -30.638811)
 script = ExtResource("8_jsk3o")
-rotation_speed = -2.0
+rotation_speed = -1.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle4/RotatingBar2" unique_id=911922175]
 material_override = SubResource("StandardMaterial3D_1yqvk")
@@ -479,7 +480,6 @@ shape = SubResource("BoxShape3D_ndkmt")
 [node name="RotatingBar3" type="Area3D" parent="Obstacle4" unique_id=285565793]
 transform = Transform3D(-7.346856e-08, 0, 1, 0, 1, 0, -1.6807648, 0, -4.371139e-08, 12.456768, 0.35807323, -30.638811)
 script = ExtResource("8_jsk3o")
-rotation_speed = 3.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle4/RotatingBar3" unique_id=894893637]
 material_override = SubResource("StandardMaterial3D_1yqvk")

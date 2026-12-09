@@ -6,7 +6,9 @@ const JUMP_VELOCITY = 4.5
 var Keys = 0
 @onready var key_label: = $"../Control/Label"
 var is_dead = false
+const MOUSE_SENSITIVITY = 0.003
 
+@onready var camera: Camera3D = $Camera3D
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -47,3 +49,18 @@ func die() ->void:
 		return
 	is_dead = true
 	get_tree().change_scene_to_file.call_deferred("res://game_over.tscn")
+
+func _ready() -> void:
+	Input.mouse_mode= Input.MOUSE_MODE_CAPTURED
+
+func _input(event: InputEvent) ->void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		rotate_y(-event.relative.x*MOUSE_SENSITIVITY)
+		camera.rotate_x(-event.relative.y*MOUSE_SENSITIVITY)
+		camera.rotation.x= clamp(camera.rotation.x, deg_to_rad(-89), deg_to_rad(89))
+		
+		if event.is_action_pressed("ui_cancel"):
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		if event is InputEventMouseButton and event.pressed:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	

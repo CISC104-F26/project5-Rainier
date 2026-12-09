@@ -9,6 +9,7 @@ grow_horizontal = 2
 grow_vertical = 2
 tooltip_text = "Keys 0/5
 "
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="." unique_id=1062088038]
 layout_mode = 0
