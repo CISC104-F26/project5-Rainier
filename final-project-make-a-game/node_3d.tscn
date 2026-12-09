@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://wrj687r04cc0" path="res://control.tscn" id="2_noarx"]
 [ext_resource type="PackedScene" uid="uid://bik37n3ek7l2c" path="res://Key.tscn" id="3_a0tk4"]
 [ext_resource type="Script" uid="uid://c7knykwkit8jm" path="res://area_3d.gd" id="4_r3fl7"]
+[ext_resource type="Script" uid="uid://b0mw1q8bxdb6s" path="res://moving_slab.gd" id="5_jka67"]
+[ext_resource type="Script" uid="uid://dev1cdd166je0" path="res://moving_slab_2.gd" id="6_i5arm"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -193,8 +195,9 @@ surface_material_override/0 = SubResource("StandardMaterial3D_ndkmt")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle2/StationarySlab2" unique_id=1221318795]
 shape = SubResource("BoxShape3D_1v27e")
 
-[node name="MovingSlab" type="StaticBody3D" parent="Obstacle2" unique_id=746338105]
+[node name="MovingSlab" type="AnimatableBody3D" parent="Obstacle2" unique_id=1481141434]
 transform = Transform3D(-3.9574602, 0, -0.017637352, 0, 0.20196122, 0, 0.06650322, 0, -1.04956, -28.322104, 1.90365, -9.737427)
+script = ExtResource("5_jka67")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle2/MovingSlab" unique_id=1430081093]
 mesh = SubResource("BoxMesh_3k1io")
@@ -203,8 +206,10 @@ surface_material_override/0 = SubResource("StandardMaterial3D_ndkmt")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle2/MovingSlab" unique_id=1018009325]
 shape = SubResource("BoxShape3D_1v27e")
 
-[node name="MovingSlab2" type="StaticBody3D" parent="Obstacle2" unique_id=2129681826]
+[node name="MovingSlab2" type="AnimatableBody3D" parent="Obstacle2" unique_id=1502064917]
 transform = Transform3D(-3.9574602, 0, -0.017637352, 0, 0.20196122, 0, 0.06650322, 0, -1.04956, -28.322104, 2.4007227, -12.883098)
+script = ExtResource("6_i5arm")
+move_direction = Vector3(-1, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle2/MovingSlab2" unique_id=952888464]
 mesh = SubResource("BoxMesh_3k1io")
