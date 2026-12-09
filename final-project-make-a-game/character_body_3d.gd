@@ -4,6 +4,8 @@ extends CharacterBody3D
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 var Keys = 0
+@onready var key_label: = $"../Control/Label"
+
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -31,3 +33,8 @@ func _physics_process(delta: float) -> void:
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	pass # Replace with function body.
 	print ("Key 1 collected")
+	
+func collect_key() -> void:
+	Keys += 1
+	key_label.text = "Keys " + str(Keys) + "/5"
+	print("Keys collected:", Keys)
