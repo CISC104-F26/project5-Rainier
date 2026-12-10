@@ -111,6 +111,14 @@ shading_mode = 0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_28s2x"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1je81"]
+transparency = 1
+albedo_color = Color(1, 0.41000003, 0.41000003, 0.8666667)
+
+[sub_resource type="BoxMesh" id="BoxMesh_28s2x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_px0rx"]
+
 [node name="Node3D" type="Node3D" unique_id=1829240588]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1772581448]
@@ -723,6 +731,36 @@ surface_material_override/0 = SubResource("StandardMaterial3D_1vv1u")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WinPortal" unique_id=454785802]
 shape = SubResource("BoxShape3D_28s2x")
+
+[node name="HazardGate1" type="StaticBody3D" parent="." unique_id=605555364 groups=["hazard_gates"]]
+transform = Transform3D(17.71777, 0, 0, 0, 15.31573, 0, 0, 0, 1, -14.864971, 0, -21.5806)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="HazardGate1" unique_id=755099869]
+material_override = SubResource("StandardMaterial3D_1je81")
+mesh = SubResource("BoxMesh_28s2x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HazardGate1" unique_id=1529968931]
+shape = SubResource("BoxShape3D_px0rx")
+
+[node name="HazardGate2" type="StaticBody3D" parent="." unique_id=1314660448 groups=["hazard_gates"]]
+transform = Transform3D(17.71777, 0, 0, 0, 15.31573, 0, 0, 0, 1, 2.3959618, 0, -25.51064)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="HazardGate2" unique_id=1538369122]
+material_override = SubResource("StandardMaterial3D_1je81")
+mesh = SubResource("BoxMesh_28s2x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HazardGate2" unique_id=2069772614]
+shape = SubResource("BoxShape3D_px0rx")
+
+[node name="HazardGate3" type="StaticBody3D" parent="." unique_id=1734753479 groups=["hazard_gates"]]
+transform = Transform3D(5.0094023, 0, 0, 0, 15.31573, 0, 0, 0, 1, 21.347185, 0, -25.51064)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="HazardGate3" unique_id=1493482292]
+material_override = SubResource("StandardMaterial3D_1je81")
+mesh = SubResource("BoxMesh_28s2x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HazardGate3" unique_id=1570194713]
+shape = SubResource("BoxShape3D_px0rx")
 
 [connection signal="body_entered" from="Obstacle1/Area3D" to="CharacterBody3D" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="Obstacle1/Area3D" to="Obstacle1/Area3D" method="_on_body_entered"]

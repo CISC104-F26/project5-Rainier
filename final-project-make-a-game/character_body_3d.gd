@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 
-const SPEED = 5.0
+const SPEED = 8.0
 const JUMP_VELOCITY = 4.5
 var Keys = 0
 @onready var key_label: = $"../Control/Label"
@@ -39,6 +39,11 @@ func _on_area_3d_body_entered(_body: Node3D) -> void:
 	
 func collect_key() -> void:
 	Keys += 1
+	if Keys >= 2:
+	
+		get_tree().call_group("hazard_gates", "queue_free")
+	if Keys == 2:
+		get_tree().call_group("hazard_gates", "queue free")
 	key_label.text = "Keys " + str(Keys) + "/5"
 	print("Keys collected:", Keys)
 	if Keys == 5:
